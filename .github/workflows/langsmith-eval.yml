@@ -1,0 +1,365 @@
+name: LangSmith Evaluation
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "langchain_agents/**"
+      - ".github/workflows/langsmith-eval.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "langchain_agents/**"
+  schedule:
+    # Daily regression evaluation at 06:00 UTC
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      eval_mode:
+        description: "Evaluation mode"
+        required: true
+        default: "classification"
+        type: choice
+        options:
+          - classification
+          - pipeline
+          - all
+      experiment_prefix:
+        description: "LangSmith experiment prefix"
+        required: false
+        default: "ci-eval"
+
+env:
+  PYTHON_VERSION: "3.11"
+  LANGCHAIN_PROJECT: "supply-chain-ai"
+  LANGCHAIN_TRACING_V2: "true"
+
+jobs:
+  # ──────────────────────────────────────────────────────────────────────────
+  # Job 1: Create / update LangSmith datasets
+  # ──────────────────────────────────────────────────────────────────────────
+  setup-datasets:
+    name: Upsert LangSmith Datasets
+    runs-on: ubuntu-latest
+    outputs:
+      datasets_ready: ${{ steps.upsert.outputs.status }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Upsert evaluation datasets
+        id: upsert
+        env:
+          LANGCHAIN_API_KEY: ${{ secrets.LANGCHAIN_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -m langchain_agents.evaluation.datasets
+          echo "status=ready" >> "$GITHUB_OUTPUT"
+
+      - name: Notify Slack — datasets ready
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+          text: |
+            :floppy_disk: *LangSmith Datasets* | `${{ job.status }}`
+            Branch: `${{ github.ref_name }}`
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Job 2: Classification chain evaluation
+  # ──────────────────────────────────────────────────────────────────────────
+  eval-classification:
+    name: Eval — Task Classification
+    runs-on: ubuntu-latest
+    needs: setup-datasets
+    if: |
+      github.event.inputs.eval_mode == 'classification' ||
+      github.event.inputs.eval_mode == 'all'            ||
+      github.event_name != 'workflow_dispatch'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run classification evaluation
+        id: eval
+        env:
+          LANGCHAIN_API_KEY: ${{ secrets.LANGCHAIN_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LANGCHAIN_PROJECT: ${{ env.LANGCHAIN_PROJECT }}
+          LANGCHAIN_TRACING_V2: ${{ env.LANGCHAIN_TRACING_V2 }}
+        run: |
+          python -c "
+          from langchain_agents.evaluation.evaluators import run_classification_eval
+          results = run_classification_eval(
+              experiment_prefix='${{ github.event.inputs.experiment_prefix || 'ci-eval' }}-classification'
+          )
+          print('Evaluation complete:', results)
+          "
+
+      - name: Check evaluation thresholds
+        env:
+          LANGCHAIN_API_KEY: ${{ secrets.LANGCHAIN_API_KEY }}
+        run: |
+          python -c "
+          import os, sys
+          from langsmith import Client
+
+          client = Client(api_key=os.environ['LANGCHAIN_API_KEY'])
+          # Fetch latest experiment results
+          experiments = list(client.list_projects(
+              reference_dataset_name='supply-chain-classification'
+          ))
+          if not experiments:
+              print('No experiments found, skipping threshold check')
+              sys.exit(0)
+
+          latest = sorted(experiments, key=lambda e: e.modified_at, reverse=True)[0]
+          feedback = list(client.list_feedback(run_ids=None, project_id=str(latest.id)))
+
+          scores = {}
+          for f in feedback:
+              key = f.key
+              scores.setdefault(key, []).append(f.score or 0)
+
+          summary = {k: sum(v)/len(v) for k, v in scores.items()}
+          print('Evaluation scores:', summary)
+
+          # Fail the build if key metrics fall below thresholds
+          thresholds = {
+              'task_type_accuracy': 0.80,
+              'priority_accuracy': 0.75,
+          }
+          failed = []
+          for metric, threshold in thresholds.items():
+              avg = summary.get(metric, 0)
+              if avg < threshold:
+                  failed.append(f'{metric}={avg:.2f} < {threshold}')
+
+          if failed:
+              print('THRESHOLD FAILURES:', failed)
+              sys.exit(1)
+          print('All thresholds passed')
+          "
+
+      - name: Notify Slack — classification eval
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+          text: |
+            :brain: *Classification Eval* | `${{ job.status }}`
+            Branch: `${{ github.ref_name }}`
+            View in LangSmith: https://smith.langchain.com
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Job 3: Full pipeline evaluation (runs daily or on explicit trigger)
+  # ──────────────────────────────────────────────────────────────────────────
+  eval-pipeline:
+    name: Eval — Full Pipeline
+    runs-on: ubuntu-latest
+    needs: setup-datasets
+    # Run only on schedule or explicit 'pipeline'/'all' trigger to save costs
+    if: |
+      github.event_name == 'schedule'                  ||
+      github.event.inputs.eval_mode == 'pipeline'      ||
+      github.event.inputs.eval_mode == 'all'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline evaluation
+        id: eval
+        env:
+          LANGCHAIN_API_KEY: ${{ secrets.LANGCHAIN_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LANGCHAIN_PROJECT: ${{ env.LANGCHAIN_PROJECT }}
+          LANGCHAIN_TRACING_V2: ${{ env.LANGCHAIN_TRACING_V2 }}
+          DATABASE_URL: postgresql+asyncpg://test:test@localhost:5432/test
+          REDIS_URL: redis://localhost:6379/0
+        run: |
+          python -c "
+          from langchain_agents.evaluation.evaluators import run_pipeline_eval
+          results = run_pipeline_eval(
+              experiment_prefix='${{ github.event.inputs.experiment_prefix || 'ci-eval' }}-pipeline',
+              max_concurrency=2,
+          )
+          print('Pipeline evaluation complete:', results)
+          "
+
+      - name: Notify Slack — pipeline eval
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+          text: |
+            :chains: *Full Pipeline Eval* | `${{ job.status }}`
+            Branch: `${{ github.ref_name }}`
+            Trigger: `${{ github.event_name }}`
+            View results: https://smith.langchain.com
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Job 4: LangSmith prompt management — sync prompts from registry
+  # ──────────────────────────────────────────────────────────────────────────
+  sync-prompts:
+    name: Sync Prompts to LangSmith Hub
+    runs-on: ubuntu-latest
+    needs: setup-datasets
+    # Only run on merges to main
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Push prompts to LangSmith Hub
+        env:
+          LANGCHAIN_API_KEY: ${{ secrets.LANGCHAIN_API_KEY }}
+        run: |
+          python -c "
+          import json
+          import os
+          from pathlib import Path
+          from langsmith import Client
+
+          client = Client(api_key=os.environ['LANGCHAIN_API_KEY'])
+          prompt_dir = Path('llmops/prompts')
+
+          for prompt_file in prompt_dir.glob('*.json'):
+              with open(prompt_file) as f:
+                  data = json.load(f)
+              agent_name = prompt_file.stem
+              versions = data.get('versions', [])
+              if not versions:
+                  continue
+              latest = versions[-1]
+              prompt_name = f'supply-chain-{agent_name}'
+              try:
+                  client.push_prompt(
+                      prompt_identifier=prompt_name,
+                      object=latest.get('system_prompt', ''),
+                      description=f'Supply chain {agent_name} prompt v{latest.get(\"version\", \"1.0.0\")}',
+                      is_public=False,
+                  )
+                  print(f'Pushed: {prompt_name}')
+              except Exception as e:
+                  print(f'Skipped {prompt_name}: {e}')
+          "
+
+      - name: Notify Slack — prompt sync
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          fields: repo,message,commit
+          text: |
+            :scroll: *Prompt Sync to LangSmith Hub* | `${{ job.status }}`
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Job 5: Evaluation summary notification
+  # ──────────────────────────────────────────────────────────────────────────
+  evaluation-summary:
+    name: Evaluation Summary
+    runs-on: ubuntu-latest
+    needs: [eval-classification, eval-pipeline]
+    if: always()
+
+    steps:
+      - name: Build summary
+        run: |
+          echo "## LangSmith Evaluation Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Classification Eval | ${{ needs.eval-classification.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Pipeline Eval | ${{ needs.eval-pipeline.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "View full results at: https://smith.langchain.com" >> $GITHUB_STEP_SUMMARY
+
+      - name: Notify Slack — eval summary
+        uses: 8398a7/action-slack@v3
+        with:
+          status: custom
+          fields: repo,ref,workflow
+          custom_payload: |
+            {
+              "attachments": [{
+                "color": "${{ (needs.eval-classification.result == 'success' && needs.eval-pipeline.result != 'failure') && 'good' || 'danger' }}",
+                "blocks": [
+                  {
+                    "type": "header",
+                    "text": {"type": "plain_text", "text": "LangSmith Evaluation Complete"}
+                  },
+                  {
+                    "type": "section",
+                    "fields": [
+                      {"type": "mrkdwn", "text": "*Classification:* ${{ needs.eval-classification.result }}"},
+                      {"type": "mrkdwn", "text": "*Pipeline:* ${{ needs.eval-pipeline.result }}"},
+                      {"type": "mrkdwn", "text": "*Branch:* `${{ github.ref_name }}`"},
+                      {"type": "mrkdwn", "text": "*Trigger:* `${{ github.event_name }}`"}
+                    ]
+                  },
+                  {
+                    "type": "actions",
+                    "elements": [{
+                      "type": "button",
+                      "text": {"type": "plain_text", "text": "View in LangSmith"},
+                      "url": "https://smith.langchain.com"
+                    }]
+                  }
+                ]
+              }]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

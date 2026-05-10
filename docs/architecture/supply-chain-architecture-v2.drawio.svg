@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!--
+  Supply Chain AI Platform — Architecture v2
+  LangChain + LangGraph + LangSmith + Anthropic SDK + AWS EKS
+  Editable in diagrams.net: File > Import From > URL (paste this file path)
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1900" height="1280" viewBox="0 0 1900 1280">
+  <desc>
+    &lt;mxGraphModel dx="1900" dy="1280" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1900" pageHeight="1280" math="0" shadow="1"&gt;
+      &lt;root&gt;
+        &lt;mxCell id="0"/&gt;&lt;mxCell id="1" parent="0"/&gt;
+        &lt;mxCell id="2" value="Supply Chain AI Platform — v2 (LangChain + LangGraph + LangSmith)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1"&gt;&lt;mxGeometry x="100" y="18" width="1700" height="40" as="geometry"/&gt;&lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  </desc>
+
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="g_client" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a90d9;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#2171b5;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_langgraph" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1b7a3e;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#145a2e;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_anthropic" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#c2410c;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#9a3412;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_langsmith" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#6d28d9;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#4c1d95;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_eks" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#1e3a8a;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_data" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f766e;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#134e4a;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_monitor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#6b7280;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#4b5563;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_cicd" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#92400e;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#78350f;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_node" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#064e3b;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#022c22;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="g_tool" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#0f2240;stop-opacity:1"/>
+    </linearGradient>
+
+    <!-- Drop shadow filter -->
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="3" dy="4" stdDeviation="4" flood-color="#00000040"/>
+    </filter>
+
+    <!-- Arrow markers -->
+    <marker id="arrow_white" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="white"/>
+    </marker>
+    <marker id="arrow_green" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow_purple" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrow_orange" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arrow_cyan" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TITLE
+  ═══════════════════════════════════════════════════════════════ -->
+  <rect x="0" y="0" width="1900" height="1280" fill="#0f172a"/>
+  <text x="950" y="42" text-anchor="middle" font-family="Arial,sans-serif"
+        font-size="22" font-weight="bold" fill="white">
+    Supply Chain AI Platform — v2
+  </text>
+  <text x="950" y="64" text-anchor="middle" font-family="Arial,sans-serif"
+        font-size="13" fill="#94a3b8">
+    LangChain · LangGraph · LangSmith · Anthropic Claude Opus 4.6 · AWS EKS · Terraform
+  </text>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ROW 1 — CLIENT / INGEST
+  ═══════════════════════════════════════════════════════════════ -->
+  <!-- Client / API Gateway box -->
+  <rect x="30" y="80" width="260" height="110" rx="10" fill="url(#g_client)" filter="url(#shadow)"/>
+  <text x="160" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="white">Client / Ingest</text>
+  <line x1="50" y1="112" x2="270" y2="112" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="160" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#bfdbfe">REST API  (FastAPI)</text>
+  <text x="160" y="147" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#bfdbfe">WebSocket  /  gRPC</text>
+  <text x="160" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#bfdbfe">JWT Auth  ·  RBAC  ·  WAF</text>
+
+  <!-- Kafka / MSK box -->
+  <rect x="310" y="80" width="220" height="110" rx="10" fill="#1d3557" filter="url(#shadow)"/>
+  <text x="420" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="white">Amazon MSK (Kafka)</text>
+  <line x1="325" y1="112" x2="515" y2="112" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="420" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#bfdbfe">orders · inventory · alerts</text>
+  <text x="420" y="147" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#bfdbfe">SASL/IAM  ·  3 brokers</text>
+  <text x="420" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#bfdbfe">aiokafka  ·  Kafka 3.5.1</text>
+
+  <!-- Redis / ElastiCache box -->
+  <rect x="550" y="80" width="220" height="110" rx="10" fill="#7f1d1d" filter="url(#shadow)"/>
+  <text x="660" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="white">ElastiCache Redis 7</text>
+  <line x1="565" y1="112" x2="755" y2="112" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="660" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#fecaca">Celery broker + backend</text>
+  <text x="660" y="147" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#fecaca">Semantic cache  ·  TTL</text>
+  <text x="660" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#fecaca">TLS  ·  Auth token</text>
+
+  <!-- LCEL Chains box -->
+  <rect x="790" y="80" width="250" height="110" rx="10" fill="url(#g_langsmith)" filter="url(#shadow)"/>
+  <text x="915" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="white">LCEL Chains</text>
+  <text x="915" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">(LangChain Expression Language)</text>
+  <line x1="805" y1="120" x2="1025" y2="120" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="915" y="137" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#e9d5ff">analysis_chain → TaskClassificationOutput</text>
+  <text x="915" y="153" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#e9d5ff">report_chain → markdown report (streaming)</text>
+  <text x="915" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#e9d5ff">summary_chain → Slack paragraph (Haiku)</text>
+
+  <!-- LangSmith Observability box (top-right) -->
+  <rect x="1060" y="80" width="310" height="110" rx="10" fill="url(#g_langsmith)" filter="url(#shadow)"/>
+  <text x="1215" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="white">LangSmith Observability</text>
+  <text x="1215" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">smith.langchain.com</text>
+  <line x1="1075" y1="120" x2="1355" y2="120" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1215" y="136" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#e9d5ff">Distributed traces  ·  @traceable decorator</text>
+  <text x="1215" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#e9d5ff">3 eval datasets  ·  7 evaluators  ·  LLM-as-judge</text>
+  <text x="1215" y="168" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#e9d5ff">Prompt Hub sync  ·  CI threshold gating</text>
+
+  <!-- CI/CD box (top-right) -->
+  <rect x="1390" y="80" width="280" height="110" rx="10" fill="url(#g_cicd)" filter="url(#shadow)"/>
+  <text x="1530" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="white">GitHub Actions CI/CD</text>
+  <line x1="1405" y1="112" x2="1655" y2="112" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1530" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#fde68a">CI · Security · Image · CD</text>
+  <text x="1530" y="147" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#fde68a">MLOps · Terraform</text>
+  <text x="1530" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#fde68a">LangSmith Eval  ← NEW</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ROW 2 — LANGGRAPH PIPELINE (v2) — main highlight
+  ═══════════════════════════════════════════════════════════════ -->
+  <rect x="30" y="215" width="1640" height="270" rx="14" fill="#052e16" stroke="#22c55e" stroke-width="2" filter="url(#shadow)"/>
+  <text x="350" y="238" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#4ade80">
+    LangGraph StateGraph Pipeline — v2  (langchain_agents/)
+  </text>
+  <text x="620" y="238" text-anchor="start" font-family="Arial,sans-serif" font-size="11" fill="#86efac">
+    SupplyChainState · conditional fan-out · parallel specialist nodes · @traceable
+  </text>
+
+  <!-- Triage Node -->
+  <rect x="50" y="250" width="140" height="75" rx="8" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="120" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#4ade80">triage_node</text>
+  <line x1="60" y1="278" x2="180" y2="278" stroke="#4ade80" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="120" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">Classifies task</text>
+  <text x="120" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">sets next_nodes</text>
+  <text x="120" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">analysis_chain</text>
+
+  <!-- Fan-out arrow -->
+  <line x1="190" y1="288" x2="230" y2="288" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow_green)"/>
+  <text x="210" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#4ade80">fan-out</text>
+
+  <!-- Specialist nodes — 6 in 2 rows of 3 -->
+  <!-- Row A: inventory, order, supplier -->
+  <rect x="240" y="250" width="130" height="68" rx="7" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="305" y="268" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#4ade80">inventory_node</text>
+  <text x="305" y="283" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">Stock · reorder</text>
+  <text x="305" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">4 @tools</text>
+  <text x="305" y="311" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#6ee7b7">bind_tools(INVENTORY)</text>
+
+  <rect x="385" y="250" width="130" height="68" rx="7" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="450" y="268" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#4ade80">order_node</text>
+  <text x="450" y="283" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">Backlog · fulfillment</text>
+  <text x="450" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">4 @tools</text>
+  <text x="450" y="311" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#6ee7b7">bind_tools(ORDER)</text>
+
+  <rect x="530" y="250" width="130" height="68" rx="7" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="595" y="268" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#4ade80">supplier_node</text>
+  <text x="595" y="283" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">Scorecards · risks</text>
+  <text x="595" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">4 @tools</text>
+  <text x="595" y="311" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#6ee7b7">bind_tools(SUPPLIER)</text>
+
+  <!-- Row B: logistics, forecast, anomaly -->
+  <rect x="240" y="333" width="130" height="68" rx="7" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="305" y="351" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#4ade80">logistics_node</text>
+  <text x="305" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">Tracking · routing</text>
+  <text x="305" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">4 @tools</text>
+  <text x="305" y="394" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#6ee7b7">bind_tools(LOGISTICS)</text>
+
+  <rect x="385" y="333" width="130" height="68" rx="7" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="450" y="351" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#4ade80">forecast_node</text>
+  <text x="450" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">XGBoost · seasonal</text>
+  <text x="450" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">4 @tools</text>
+  <text x="450" y="394" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#6ee7b7">bind_tools(FORECAST)</text>
+
+  <rect x="530" y="333" width="130" height="68" rx="7" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="595" y="351" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#4ade80">anomaly_node</text>
+  <text x="595" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">IsolationForest</text>
+  <text x="595" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">detect anomalies</text>
+  <text x="595" y="394" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#6ee7b7">bind_tools(FORECAST)</text>
+
+  <!-- Collect arrow -->
+  <line x1="670" y1="367" x2="700" y2="367" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow_green)"/>
+  <text x="685" y="361" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#4ade80">join</text>
+
+  <!-- Aggregator node -->
+  <rect x="710" y="250" width="145" height="82" rx="8" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="782" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#4ade80">aggregator_node</text>
+  <line x1="720" y1="278" x2="845" y2="278" stroke="#4ade80" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="782" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">Merges agent_results</text>
+  <text x="782" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">LCEL synthesis chain</text>
+  <text x="782" y="322" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">action_items · alerts</text>
+
+  <line x1="855" y1="288" x2="875" y2="288" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow_green)"/>
+
+  <!-- Report node -->
+  <rect x="885" y="250" width="145" height="82" rx="8" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="957" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#4ade80">report_node</text>
+  <line x1="895" y1="278" x2="1020" y2="278" stroke="#4ade80" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="957" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">LCEL report_chain</text>
+  <text x="957" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">Markdown report</text>
+  <text x="957" y="322" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">streaming capable</text>
+
+  <line x1="1030" y1="288" x2="1050" y2="288" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow_green)"/>
+
+  <!-- Notification node -->
+  <rect x="1060" y="250" width="145" height="82" rx="8" fill="url(#g_node)" stroke="#4ade80" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1132" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#4ade80">notification_node</text>
+  <line x1="1070" y1="278" x2="1195" y2="278" stroke="#4ade80" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="1132" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">Slack alerts</text>
+  <text x="1132" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a7f3d0">Critical escalation</text>
+  <text x="1132" y="322" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#6ee7b7">→ END</text>
+
+  <!-- SupplyChainState annotation -->
+  <rect x="1230" y="250" width="420" height="220" rx="8" fill="#0a2a12" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="1440" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#4ade80">SupplyChainState (TypedDict)</text>
+  <line x1="1240" y1="278" x2="1640" y2="278" stroke="#4ade80" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1245" y="296" font-family="'Courier New',monospace" font-size="10" fill="#86efac">task_id, task_type, priority</text>
+  <text x="1245" y="312" font-family="'Courier New',monospace" font-size="10" fill="#86efac">raw_input: Dict[str, Any]</text>
+  <text x="1245" y="328" font-family="'Courier New',monospace" font-size="10" fill="#86efac">classification: TaskClassification</text>
+  <text x="1245" y="344" font-family="'Courier New',monospace" font-size="10" fill="#86efac">next_nodes: List[str]</text>
+  <text x="1245" y="360" font-family="'Courier New',monospace" font-size="10" fill="#4ade80">agent_results: Annotated[List, add]  ← parallel safe</text>
+  <text x="1245" y="376" font-family="'Courier New',monospace" font-size="10" fill="#86efac">aggregated_summary: Optional[str]</text>
+  <text x="1245" y="392" font-family="'Courier New',monospace" font-size="10" fill="#86efac">action_items: Annotated[List, add]</text>
+  <text x="1245" y="408" font-family="'Courier New',monospace" font-size="10" fill="#86efac">alerts: Annotated[List, add]</text>
+  <text x="1245" y="424" font-family="'Courier New',monospace" font-size="10" fill="#86efac">final_report: Optional[str]</text>
+  <text x="1245" y="440" font-family="'Courier New',monospace" font-size="10" fill="#86efac">messages: MessageList</text>
+  <text x="1245" y="456" font-family="'Courier New',monospace" font-size="10" fill="#86efac">langsmith_run_id: Optional[str]</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ROW 3 — v1 ANTHROPIC SDK AGENTS
+  ═══════════════════════════════════════════════════════════════ -->
+  <rect x="30" y="510" width="860" height="175" rx="14" fill="#1c0a00" stroke="#fb923c" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#fb923c">
+    Anthropic SDK Agents — v1  (agents/)  ·  Claude Opus 4.6  ·  tool_use agentic loop
+  </text>
+
+  <!-- v1 agent boxes -->
+  <rect x="50" y="545" width="108" height="58" rx="6" fill="url(#g_anthropic)" stroke="#fed7aa" stroke-width="1"/>
+  <text x="104" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="white">Orchestrator</text>
+  <text x="104" y="577" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fed7aa">routes · aggregates</text>
+  <text x="104" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fdba74">analyze_task</text>
+
+  <rect x="170" y="545" width="108" height="58" rx="6" fill="url(#g_anthropic)" stroke="#fed7aa" stroke-width="1"/>
+  <text x="224" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="white">Inventory</text>
+  <text x="224" y="577" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fed7aa">stock · reorder</text>
+  <text x="224" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fdba74">check_level</text>
+
+  <rect x="290" y="545" width="108" height="58" rx="6" fill="url(#g_anthropic)" stroke="#fed7aa" stroke-width="1"/>
+  <text x="344" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="white">Order</text>
+  <text x="344" y="577" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fed7aa">validate · fraud</text>
+  <text x="344" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fdba74">validate_order</text>
+
+  <rect x="410" y="545" width="108" height="58" rx="6" fill="url(#g_anthropic)" stroke="#fed7aa" stroke-width="1"/>
+  <text x="464" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="white">Supplier</text>
+  <text x="464" y="577" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fed7aa">scorecard · RFQ</text>
+  <text x="464" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fdba74">evaluate_supplier</text>
+
+  <rect x="530" y="545" width="108" height="58" rx="6" fill="url(#g_anthropic)" stroke="#fed7aa" stroke-width="1"/>
+  <text x="584" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="white">Logistics</text>
+  <text x="584" y="577" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fed7aa">carrier · track</text>
+  <text x="584" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fdba74">select_carrier</text>
+
+  <rect x="650" y="545" width="108" height="58" rx="6" fill="url(#g_anthropic)" stroke="#fed7aa" stroke-width="1"/>
+  <text x="704" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="white">DemandForecast</text>
+  <text x="704" y="577" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fed7aa">XGBoost · trend</text>
+  <text x="704" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fdba74">get_forecast</text>
+
+  <rect x="770" y="545" width="108" height="58" rx="6" fill="url(#g_anthropic)" stroke="#fed7aa" stroke-width="1"/>
+  <text x="824" y="562" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="white">AnomalyDet.</text>
+  <text x="824" y="577" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#fed7aa">IsoForest · score</text>
+  <text x="824" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#fdba74">detect_anomalies</text>
+
+  <!-- v1 shared primitives row -->
+  <text x="460" y="626" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#94a3b8">
+    Shared: BaseAgent · run_agentic_loop() · Prometheus metrics · Slack notifications · tenacity retry
+  </text>
+  <text x="460" y="642" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#94a3b8">
+    LLMOps: PromptRegistry · CostTracker · GuardrailMiddleware  ·  AIOps: DriftDetector · AutoRemediator
+  </text>
+  <text x="460" y="658" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#94a3b8">
+    Celery tasks: process_order · check_inventory · run_demand_forecast · detect_anomalies · send_alert
+  </text>
+  <text x="460" y="674" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#94a3b8">
+    Middleware: SecurityHeadersMiddleware · RequestIdMiddleware  ·  Alembic migrations (5 tables)
+  </text>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ROW 3 RIGHT — EKS + DATA STORES
+  ═══════════════════════════════════════════════════════════════ -->
+  <!-- EKS box -->
+  <rect x="910" y="510" width="370" height="175" rx="14" fill="#0f1b47" stroke="#60a5fa" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1095" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#60a5fa">AWS EKS 1.29</text>
+  <text x="1095" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#93c5fd">HPA 3–20 replicas · PDB · NetworkPolicy · IRSA</text>
+
+  <rect x="928" y="558" width="155" height="48" rx="6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1"/>
+  <text x="1005" y="576" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="white">API Pod</text>
+  <text x="1005" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#bfdbfe">FastAPI · uvicorn</text>
+  <text x="1005" y="604" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#bfdbfe">readOnly FS · nonRoot</text>
+
+  <rect x="1098" y="558" width="165" height="48" rx="6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1"/>
+  <text x="1180" y="576" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="white">Worker Pod</text>
+  <text x="1180" y="591" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#bfdbfe">Celery workers</text>
+  <text x="1180" y="604" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#bfdbfe">5 queues · beat</text>
+
+  <text x="1095" y="630" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#93c5fd">Helm chart · NGINX Ingress · cert-manager TLS</text>
+  <text x="1095" y="646" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#93c5fd">IMDSv2 block · drop ALL caps · EBS gp3 encrypted</text>
+  <text x="1095" y="662" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#93c5fd">ResourceQuota · LimitRange · ServiceAccount + IRSA</text>
+  <text x="1095" y="678" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#93c5fd">db-migration-job · configmap env vars · PDB minAvail=2</text>
+
+  <!-- Data stores box -->
+  <rect x="1300" y="510" width="370" height="175" rx="14" fill="#0d2d2a" stroke="#34d399" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1485" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#34d399">Data Stores</text>
+
+  <rect x="1315" y="545" width="160" height="52" rx="6" fill="#065f46" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="1395" y="563" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="white">Aurora PostgreSQL 15</text>
+  <text x="1395" y="578" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">Multi-AZ · Secrets Mgr</text>
+  <text x="1395" y="592" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">asyncpg · pool=20</text>
+
+  <rect x="1495" y="545" width="155" height="52" rx="6" fill="#065f46" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="1572" y="563" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="white">MLflow</text>
+  <text x="1572" y="578" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">XGBoost demand</text>
+  <text x="1572" y="592" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#a7f3d0">IsoForest anomaly</text>
+
+  <text x="1485" y="620" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6ee7b7">S3: artifacts · models · Terraform state</text>
+  <text x="1485" y="636" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6ee7b7">KMS: envelope encryption · WAF: OWASP rules</text>
+  <text x="1485" y="652" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6ee7b7">ECR: lifecycle policies (keep 10 tagged)</text>
+  <text x="1485" y="668" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6ee7b7">VPC: NAT GW · Flow Logs · Route Tables</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ROW 4 — MONITORING + LANGSMITH EVAL + SECURITY
+  ═══════════════════════════════════════════════════════════════ -->
+  <!-- Monitoring -->
+  <rect x="30" y="710" width="420" height="150" rx="12" fill="#1f2937" stroke="#9ca3af" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="240" y="731" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#d1d5db">Monitoring Stack</text>
+  <text x="240" y="748" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af">Prometheus · Grafana · Jaeger · OpenTelemetry</text>
+  <text x="240" y="764" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af">36 alert rules (api · infra · ml)  ·  15s scrape</text>
+  <text x="240" y="780" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af">Alertmanager: Slack #alerts · PagerDuty escalation</text>
+  <text x="240" y="796" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af">Grafana: 9 panels · provisioned datasource</text>
+  <text x="240" y="812" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af">Custom metrics: agent_requests · agent_tokens · latency</text>
+  <text x="240" y="828" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af">OTEL: traces → Jaeger  ·  structlog JSON</text>
+  <text x="240" y="844" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af">AIOps: DataDriftDetector · AutoRemediator (5 actions)</text>
+
+  <!-- LangSmith Eval Pipeline -->
+  <rect x="468" y="710" width="490" height="150" rx="12" fill="#2e1065" stroke="#a78bfa" stroke-width="2" filter="url(#shadow)"/>
+  <text x="713" y="731" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#c4b5fd">LangSmith Evaluation Pipeline</text>
+  <text x="713" y="748" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a78bfa">Daily CI + PR gate  ·  langsmith-eval.yml workflow</text>
+
+  <!-- Eval flow boxes -->
+  <rect x="478" y="758" width="95" height="42" rx="5" fill="#4c1d95" stroke="#a78bfa" stroke-width="1"/>
+  <text x="525" y="775" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#e9d5ff">Upsert</text>
+  <text x="525" y="789" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#e9d5ff">Datasets</text>
+  <text x="525" y="800" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#c4b5fd">3 datasets</text>
+
+  <line x1="573" y1="779" x2="583" y2="779" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow_purple)"/>
+
+  <rect x="585" y="758" width="95" height="42" rx="5" fill="#4c1d95" stroke="#a78bfa" stroke-width="1"/>
+  <text x="632" y="775" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#e9d5ff">Classify</text>
+  <text x="632" y="789" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#e9d5ff">Eval</text>
+  <text x="632" y="800" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#c4b5fd">≥80% acc gate</text>
+
+  <line x1="680" y1="779" x2="690" y2="779" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow_purple)"/>
+
+  <rect x="692" y="758" width="95" height="42" rx="5" fill="#4c1d95" stroke="#a78bfa" stroke-width="1"/>
+  <text x="739" y="775" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#e9d5ff">Pipeline</text>
+  <text x="739" y="789" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#e9d5ff">Eval</text>
+  <text x="739" y="800" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#c4b5fd">7 evaluators</text>
+
+  <line x1="787" y1="779" x2="797" y2="779" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow_purple)"/>
+
+  <rect x="799" y="758" width="95" height="42" rx="5" fill="#4c1d95" stroke="#a78bfa" stroke-width="1"/>
+  <text x="846" y="775" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#e9d5ff">Prompt</text>
+  <text x="846" y="789" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#e9d5ff">Hub Sync</text>
+  <text x="846" y="800" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#c4b5fd">on merge→main</text>
+
+  <line x1="894" y1="779" x2="904" y2="779" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow_purple)"/>
+
+  <rect x="906" y="758" width="42" height="42" rx="5" fill="#16a34a" stroke="#a78bfa" stroke-width="1"/>
+  <text x="927" y="780" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="white">✓</text>
+
+  <text x="713" y="820" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a78bfa">Evaluators: task_type_accuracy · priority_accuracy · report_completeness</text>
+  <text x="713" y="836" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a78bfa">action_items_quality · pipeline_latency_sla · anomaly_severity_match · llm_judge</text>
+  <text x="713" y="852" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#a78bfa">Slack notification at every stage  ·  GITHUB_STEP_SUMMARY report</text>
+
+  <!-- Security -->
+  <rect x="976" y="710" width="690" height="150" rx="12" fill="#1c1010" stroke="#f87171" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1321" y="731" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#f87171">DevSecOps · Security</text>
+  <text x="1321" y="750" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fca5a5">OWASP Top 10 · Semgrep SAST · Gitleaks secrets · Bandit Python · CodeQL</text>
+  <text x="1321" y="768" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fca5a5">Trivy container · Snyk SCA · Docker Scout · Hadolint Dockerfile</text>
+  <text x="1321" y="786" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fca5a5">SecurityHeadersMiddleware: CSP · HSTS · X-Frame-Options · X-XSS-Protection</text>
+  <text x="1321" y="804" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fca5a5">GuardrailMiddleware: 15 injection patterns · PII redaction · sliding-window rate limiter</text>
+  <text x="1321" y="822" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fca5a5">JWT RS256 · RBAC 5 roles · bcrypt · KMS envelope · TLS everywhere · NetworkPolicy</text>
+  <text x="1321" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fca5a5">OWASP suppressions · .gitleaks.toml allowlist · Image signing · SBOM</text>
+  <text x="1321" y="858" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fca5a5">WAF OWASP managed rules · VPC Flow Logs · CloudTrail audit · Secrets Manager rotation</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ROW 5 — TERRAFORM + MLOPS + LLMOPS
+  ═══════════════════════════════════════════════════════════════ -->
+  <!-- Terraform -->
+  <rect x="30" y="882" width="420" height="145" rx="12" fill="#1c1a08" stroke="#fbbf24" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="240" y="903" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#fbbf24">Terraform Infrastructure</text>
+  <text x="240" y="920" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fde68a">6 modules: vpc · eks · rds · elasticache · msk · ecr</text>
+  <text x="240" y="936" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fde68a">3 environments: dev · staging · production (tfvars)</text>
+  <text x="240" y="952" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fde68a">S3 backend · DynamoDB lock · workspace isolation</text>
+  <text x="240" y="968" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fde68a">EKS: IMDSv2 · audit logs · EBS CSI · VPC CNI add-ons</text>
+  <text x="240" y="984" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fde68a">RDS: Aurora PG15 · param group · Secrets Mgr creds</text>
+  <text x="240" y="1000" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fde68a">MSK: Kafka 3.5.1 · SASL/IAM · JMX exporter · CW logs</text>
+  <text x="240" y="1016" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fde68a">terraform.yml: validate → plan → apply → Slack notify</text>
+
+  <!-- MLOps -->
+  <rect x="468" y="882" width="490" height="145" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="713" y="903" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#38bdf8">MLOps Pipeline</text>
+  <text x="713" y="920" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#7dd3fc">XGBoost demand forecast: TimeSeriesSplit 5-fold · MAPE threshold 15%</text>
+  <text x="713" y="936" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#7dd3fc">Features: lag 1/7/14/28 · rolling mean/std · calendar features</text>
+  <text x="713" y="952" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#7dd3fc">IsolationForest anomaly: F1 threshold 80% · StandardScaler artifact</text>
+  <text x="713" y="968" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#7dd3fc">MLflow: experiment tracking · model registry · S3 artifact store</text>
+  <text x="713" y="984" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#7dd3fc">mlops.yml: data validate → train → evaluate → register → Slack</text>
+  <text x="713" y="1000" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#7dd3fc">Optuna hyperparameter tuning · SHAP explainability</text>
+  <text x="713" y="1016" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#7dd3fc">Drift detector: PSI / Z-score · auto-retraining after 3 consecutive drifts</text>
+
+  <!-- LLMOps -->
+  <rect x="976" y="882" width="690" height="145" rx="12" fill="#0d0a1e" stroke="#c084fc" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1321" y="903" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#c084fc">LLMOps</text>
+  <text x="1321" y="920" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">PromptRegistry: versioned JSON · A/B testing · usage logging · LangSmith Hub sync</text>
+  <text x="1321" y="936" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">CostTracker: per-agent attribution · hourly breakdown · 80% budget alert · singleton</text>
+  <text x="1321" y="952" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">GuardrailMiddleware: 15 injection patterns · PII redaction (CC/SSN/email/phone/key)</text>
+  <text x="1321" y="968" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">RateLimiter: RPM + RPH sliding windows · per-user limits</text>
+  <text x="1321" y="984" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">LangSmith @traceable: node-level latency · token counts · tool call capture</text>
+  <text x="1321" y="1000" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">Evaluation CI gate: classification accuracy ≥ 80% · report completeness ≥ 75%</text>
+  <text x="1321" y="1016" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e9d5ff">LLM-as-judge: Claude Haiku scores reports 0–10 on accuracy + actionability + clarity</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BOTTOM INFO BAR + LEGEND
+  ═══════════════════════════════════════════════════════════════ -->
+  <rect x="30" y="1045" width="1640" height="38" rx="8" fill="#1e293b"/>
+  <text x="60" y="1068" font-family="Arial,sans-serif" font-size="11" fill="#94a3b8">
+    Python 3.11  ·  FastAPI 0.109  ·  LangChain 0.3  ·  LangGraph 0.4  ·  LangSmith 0.3  ·  anthropic 0.40  ·  SQLAlchemy 2.0  ·  Celery 5.3  ·  Kafka 3.5  ·  Redis 7  ·  MLflow 2.10  ·  XGBoost 2.0  ·  Terraform 1.7  ·  EKS 1.29
+  </text>
+
+  <!-- Legend -->
+  <rect x="30" y="1100" width="1640" height="155" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="850" y="1122" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#94a3b8">Legend</text>
+
+  <!-- Legend items row 1 -->
+  <rect x="55" y="1132" width="16" height="16" rx="3" fill="url(#g_langgraph)"/>
+  <text x="78" y="1145" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">LangGraph node (v2)</text>
+
+  <rect x="245" y="1132" width="16" height="16" rx="3" fill="url(#g_anthropic)"/>
+  <text x="268" y="1145" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">Anthropic SDK agent (v1)</text>
+
+  <rect x="455" y="1132" width="16" height="16" rx="3" fill="url(#g_langsmith)"/>
+  <text x="478" y="1145" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">LangSmith / LangChain component</text>
+
+  <rect x="705" y="1132" width="16" height="16" rx="3" fill="url(#g_eks)"/>
+  <text x="728" y="1145" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">AWS EKS / Kubernetes</text>
+
+  <rect x="905" y="1132" width="16" height="16" rx="3" fill="url(#g_data)"/>
+  <text x="928" y="1145" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">Data stores (RDS / Redis / S3)</text>
+
+  <rect x="1125" y="1132" width="16" height="16" rx="3" fill="url(#g_monitor)"/>
+  <text x="1148" y="1145" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">Monitoring / Observability</text>
+
+  <rect x="1345" y="1132" width="16" height="16" rx="3" fill="url(#g_cicd)"/>
+  <text x="1368" y="1145" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">CI/CD / DevSecOps</text>
+
+  <!-- Arrow legend row 2 -->
+  <line x1="55" y1="1172" x2="95" y2="1172" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow_green)"/>
+  <text x="100" y="1177" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">LangGraph state flow</text>
+
+  <line x1="280" y1="1172" x2="320" y2="1172" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrow_purple)"/>
+  <text x="325" y="1177" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">LangSmith eval flow</text>
+
+  <line x1="505" y1="1172" x2="545" y2="1172" stroke="#fb923c" stroke-width="2" marker-end="url(#arrow_orange)"/>
+  <text x="550" y="1177" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">Anthropic SDK tool call</text>
+
+  <line x1="730" y1="1172" x2="770" y2="1172" stroke="white" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow_white)"/>
+  <text x="775" y="1177" font-family="Arial,sans-serif" font-size="11" fill="#d1d5db">Async / event</text>
+
+  <!-- Notes row 3 -->
+  <text x="55" y="1210" font-family="Arial,sans-serif" font-size="11" fill="#64748b">
+    Both v1 (Anthropic SDK) and v2 (LangGraph) pipelines coexist and share the same FastAPI backend, PostgreSQL, Redis, MSK, and AWS infrastructure.
+  </text>
+  <text x="55" y="1228" font-family="Arial,sans-serif" font-size="11" fill="#64748b">
+    v2 adds: LangGraph StateGraph · LCEL chains · LangSmith @traceable tracing · CI-gated evaluation · Prompt Hub sync · structured task classification.
+  </text>
+  <text x="55" y="1246" font-family="Arial,sans-serif" font-size="11" fill="#64748b">
+    Editable in diagrams.net: open this .svg file directly or via File › Import From › URL.  ·  Generated: 2025-05
+  </text>
+</svg>
