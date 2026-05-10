@@ -49,5 +49,5 @@ langchain-core==0.3.60
 langchain-anthropic==0.3.15
 langchain-community==0.3.24
 langgraph==0.4.7
-langgraph-checkpoint==2.0.26
+langgraph-checkpoint==4.0.0
 langsmith==0.3.45
